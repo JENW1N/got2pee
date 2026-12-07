@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GOT 2 PEE</title>
+<!-- what a browser tab, a bookmark and a pasted link show: the name, one line, and two eyes in the dark -->
+<meta name="description" content="4:07 am. the restroom is at the end of the hall. a first-person horror game on a real dorm floor, captured as gaussian splats." />
+<meta property="og:title" content="GOT 2 PEE" />
+<meta property="og:description" content="4:07 am. the restroom is at the end of the hall." />
+<meta name="theme-color" content="#000000" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/png" sizes="32x32" href="title/icon_32.png" />
+<link rel="apple-touch-icon" href="title/icon_192.png" />
+<style>
+  /* One voice for everything drawn over the picture: small monospace, the red of the dark, nothing
+     bright. Upper case and widely spaced = the game speaking (cards, menus, prompts). Lower case =
+     Jensen (his thoughts) or something written in the world (a note, a slip).
+
+     ONE SIZE FOR ALL OF IT. 1rem is 16px on a 1920 x 1080 window and the same share of any other
+     (the smaller of its width and its height decides), so the layout is the same picture at 1280 x 720
+     and at 2887 x 1973. Everything over the picture is sized in rem / em; nothing has an upper limit.
+     The only pixel values left are floors that keep small type readable in a small window, and hairlines. */
+  html { font-size: min(0.8333vw, 1.4815vh); }
+  :root {
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+    --hi: rgba(214, 70, 58, 0.9); --mid: rgba(176, 44, 36, 0.8); --dim: rgba(150, 28, 24, 0.55); --faint: rgba(150, 28, 24, 0.28);
+    --text: 1;                        /* options / display / text size: everything written is this many times its size */
+    --ui: calc(max(11px, 0.96rem) * var(--text));         /* the game speaking */
+    --say: calc(max(13px, 1.2rem) * var(--text));         /* Jensen, and the line under a title */
+    --edge: 4rem;                     /* how far things stand in from the sides of the screen */
+  }
+  /* text size (set on the root, where --ui and --say are worked out): large, larger */
+  html[data-text="1"] { --text: 1.25; } html[data-text="2"] { --text: 1.5; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; overscroll-behavior: none;
+    user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+  canvas { display: block; outline: none; }
+  body.play canvas { cursor: none; }
+  /* the browser would not hand over the mouse (an embedded pane): looking is hold-and-drag, so the cursor stays, as a small ring */
+  body.play.drag canvas { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ccircle cx='12' cy='12' r='5' fill='none' stroke='%23b02c24' stroke-opacity='.85'/%3E%3C/svg%3E") 12 12, crosshair; }
+  #hud { position: fixed; z-index: 27; left: 1.4rem; bottom: 1.1rem; font: calc(max(10px, 0.7rem) * var(--text))/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--dim); pointer-events: none; transition: opacity 1.6s; }
+  #hud b { color: rgba(205, 60, 50, 0.7); font-weight: 400; }
+  #hud[data-mode="raw"] { color: rgba(255, 255, 255, 0.6); }
+  #hud[data-mode="raw"] b { color: #fff; }
+
+  /* --- before the game is there at all (src/boot.js): the title's own column, so nothing flashes */
+  #boot { position: fixed; z-index: 50; inset: 0; display: flex; align-items: center; background: #000; font: var(--ui)/1.7 var(--mono); color: var(--mid); transition: opacity 0.4s; }
+  #boot > div { margin-left: 10.2rem; width: min(46em, 80vw); padding: 0.6em 0 0.6em 2.9rem; border-left: 1px solid var(--faint); }
+  #boot h1 { margin: 0; font: 400 max(40px, 6.5rem)/1 var(--mono); letter-spacing: 0.34em; text-transform: uppercase; color: var(--hi); margin-left: -0.04em; }
+  /* the name, GOT / 2 / PEE, stacked and centred on itself (boot, title, first credits card): the 2 bigger and redder, tight leading.
+     (each line is padded on the left by its own letter-spacing, so the space after its last letter does not pull it off centre) */
+  .g2p { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; }
+  /* the designed title (trailer/logo/final): bone Bodoni GOT / PEE over the big red 2. Its height follows the screen; the
+     words stay in the page, out of sight, for text readers and the tests */
+  .g2p-art { display: inline-block; position: relative; vertical-align: top; letter-spacing: 0; text-indent: 0; }
+  .g2p-art img { display: block; height: min(46vh, 26rem); width: auto; margin: -0.6rem 0 -0.4rem -0.8rem; user-select: none; }
+  .g2p-art .g2p-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .g2p > span { line-height: 0.86; letter-spacing: 0.34em; padding-left: 0.34em; text-indent: 0; color: var(--hi); }
+  .g2p > span.two { font-size: 1.8em; line-height: 0.78; letter-spacing: 0; padding-left: 0; color: rgba(222, 30, 20, 0.97); }
+  #boot h1.small { font-size: max(20px, 2.4rem); line-height: 1.25; letter-spacing: 0.3em; }
+  #boot .mark { letter-spacing: 0.42em; text-transform: uppercase; margin-bottom: 1.7em; }
+  #boot p { margin: 1.3em 0 0; letter-spacing: 0.05em; max-width: 36em; }
+  #boot p.dim { color: var(--dim); text-transform: uppercase; letter-spacing: 0.24em; }
+  #boot a { display: inline-block; margin-top: 2.5em; padding: 0.5em 0; cursor: pointer; text-transform: uppercase; letter-spacing: 0.32em; color: var(--hi); border-bottom: 1px solid var(--dim); }
+
+  /* --- what the night does to your sight (src/game.js) */
+  #g-vig, #g-hit, #g-veil, .g-lid, #g-card, #g-hint, #g-noise, #g-ring, #g-prompt, #g-phone, #g-read, #g-chapter, #g-stall { position: fixed; pointer-events: none; }
+  #g-vig { z-index: 10; inset: 0; opacity: 0; --hole: 62%;
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0) calc(var(--hole) - 30%), rgba(26,2,2,0.82) var(--hole), #000 calc(var(--hole) + 34%)); }
+  #g-hit { z-index: 11; inset: 0; opacity: 0; }
+  #g-veil { z-index: 13; inset: 0; background: #000; opacity: 0; }
+  .g-lid { z-index: 14; left: 0; right: 0; height: 0; background: #000; }
+  #g-lid-top { top: 0; box-shadow: 0 0.4rem 1.4rem 0.6rem #000; }
+  #g-lid-bot { bottom: 0; box-shadow: 0 -0.4rem 1.4rem 0.6rem #000; }
+
+  /* the three seconds at your door, and being taken: the picture narrows to a strip. His eyes, at the very end. (Both under the veil: the cut to black covers them.) */
+  .g-bar { position: fixed; z-index: 12; left: 0; right: 0; height: 0; background: #000; pointer-events: none; }
+  #g-bar-top { top: 0; } #g-bar-bot { bottom: 0; }
+  .g-bar i { position: absolute; left: 50%; top: 0; width: 0; height: max(1px, 0.07rem); transform: translateX(-50%); background: rgba(232, 238, 255, 0.82); box-shadow: 0 0 0.5rem rgba(200, 215, 255, 0.5); }
+  #g-flash { position: fixed; z-index: 12; inset: 0; opacity: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 47%, #fff 0, rgba(238, 242, 255, 0.94) 28%, rgba(205, 218, 255, 0.6) 66%, rgba(170, 186, 255, 0.34) 100%); }
+  /* where your eyes are, only while there is something there to use */
+  #g-dot { position: fixed; z-index: 22; left: 50%; top: 50%; width: max(5px, 0.32rem); height: max(5px, 0.32rem); box-sizing: border-box; border: 1px solid var(--hi); border-radius: 50%;
+    opacity: 0; pointer-events: none; transform: translate(-50%, -50%); transition: opacity 0.2s, transform 0.14s; }
+
+  /* --- a card in the middle of the black: the time you wake at */
+  #g-card { z-index: 26; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem;
+    font: calc(max(11px, 1.02rem) * var(--text))/1.5 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid); text-align: center; opacity: 0; }
+  #g-card h1 { margin: 0; font: 400 max(26px, 3.6rem)/1 var(--mono); letter-spacing: 0.5em; text-indent: 0.5em; color: var(--hi); }
+  #g-card p { margin: 0; max-width: 46em; padding: 0 1.5rem; text-transform: none; letter-spacing: 0.06em; color: var(--dim); }
+
+  /* --- Jensen: one line, low and centred, like a subtitle nobody asked for */
+  #g-hint { z-index: 21; left: 0; right: 0; bottom: 9.5vh; padding: 0 12vw; text-align: center; opacity: 0; transition: transform 0.28s;
+    font: var(--say)/1.5 var(--mono); letter-spacing: 0.05em; color: rgba(222, 96, 82, 0.92); text-shadow: 0 0 0.6rem #000, 0 0 0.2rem #000; }
+
+  /* --- noise: a thin line that grows from the middle. The notch is where he starts to stir; it pales when he is about to hear you */
+  #g-noise { z-index: 20; left: 50%; bottom: 5vh; width: 14.4rem; height: max(1px, 0.12rem); margin-left: -7.2rem; background: rgba(150, 28, 24, 0.18); opacity: 0; }
+  #g-noise::before, #g-noise::after { content: ""; position: absolute; top: -0.2rem; bottom: -0.2rem; width: max(1px, 0.07rem); background: rgba(150, 28, 24, 0.4); }
+  #g-noise::before { left: 14%; } #g-noise::after { right: 14%; }
+  #g-noise i { display: block; height: 100%; width: 0; margin: 0 auto; background: rgba(205, 60, 50, 0.9); }
+  #g-noise[data-loud="1"] i { background: rgba(255, 200, 190, 0.9); }
+  /* the three seconds at your door: a ring the colour of his eyes */
+  #g-ring { z-index: 20; left: 50%; top: 50%; width: max(46px, 3.84rem); height: max(46px, 3.84rem); transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.3s; }
+  #g-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  #g-ring circle { fill: none; stroke: rgba(255, 255, 255, 0.75); stroke-width: 1; stroke-dasharray: 106.8; stroke-dashoffset: 106.8; }
+
+  /* --- the errands (src/game/errands.js) */
+  #g-prompt { z-index: 22; left: 0; right: 0; top: 57%; text-align: center; opacity: 0; transition: opacity 0.18s;
+    font: var(--ui)/1.6 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
+  #g-prompt kbd, #f-root kbd { font: inherit; display: inline-block; border: 1px solid var(--dim); border-radius: 0.15em; padding: 0 0.55em 0 0.75em; margin-right: 0.9em; color: var(--hi); }
+  /* a controller is in your hands: the same boxes, rounded into buttons (src/game/interface.js swaps what is written in them) */
+  body[data-input="pad"] #g-prompt kbd, body[data-input="pad"] #f-root kbd { border-radius: 1em; min-width: 0.9em; text-align: center; padding: 0 0.6em 0 0.8em; }
+  body[data-input="pad"] #hud b { border: 1px solid var(--faint); border-radius: 1em; padding: 0.15em 0.5em 0.15em 0.6em; }
+  #g-prompt u { display: block; width: 10.8rem; height: max(1px, 0.07rem); margin: 0.9em auto 0; background: rgba(150, 28, 24, 0.22); text-decoration: none; }
+  #g-prompt u i { display: block; height: 100%; background: var(--hi); }
+  /* your phone, in its night mode: the time, a battery that explains why there is no torch, and tonight's list */
+  #g-phone { z-index: 24; right: var(--edge); bottom: 0; width: calc(max(200px, 18.6rem) * var(--text)); padding: 1.1em 1.2em 2.2em; box-sizing: border-box;
+    border: 1px solid rgba(150, 28, 24, 0.5); border-bottom: 0; border-radius: 1.5em 1.5em 0 0; background: rgba(7, 0, 0, 0.88);
+    box-shadow: 0 0 2.5rem rgba(90, 8, 6, 0.25), inset 0 0 1.9rem rgba(60, 4, 3, 0.35);
+    font: var(--ui)/1.55 var(--mono); letter-spacing: 0.08em; color: var(--mid);
+    transform: translateY(104%) rotate(1.4deg); transform-origin: 50% 100%; transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  #g-phone.up { transform: translateY(0) rotate(1.4deg); }
+  #g-phone .bar { display: flex; justify-content: space-between; color: rgba(160, 34, 28, 0.68); font-size: 0.86em; letter-spacing: 0.14em; }
+  #g-phone .time { margin: 0.5em 0 0.7em; font-size: 2.1em; line-height: 1; letter-spacing: 0.06em; color: var(--hi); }
+  #g-phone h2 { margin: 0 0 0.7em; padding-bottom: 0.5em; font: inherit; font-size: 0.86em; letter-spacing: 0.3em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--faint); }
+  #g-phone p { margin: 0 0 0.4em; padding-left: 1.3em; text-indent: -1.3em; }
+  #g-phone p::before { content: "\25A1"; display: inline-block; width: 1.3em; text-indent: 0; color: var(--dim); }
+  #g-phone p.done { color: rgba(120, 22, 20, 0.6); text-decoration: line-through; text-decoration-color: rgba(120, 22, 20, 0.6); }
+  #g-phone p.done::before { content: "\25A0"; }
+  /* something you are reading: a sheet held up in front of you. hand = written by a person; print = pinned up by the building */
+  #g-read { z-index: 23; left: 0; right: 0; top: 30%; display: flex; justify-content: center; opacity: 0; font: var(--ui)/1.7 var(--mono); color: rgba(222, 96, 82, 0.95); }
+  #g-read > div { max-width: min(34em, 78vw); padding: 1.6em 2.2em 1.5em; background: rgba(9, 1, 1, 0.82); border: 1px solid var(--faint); box-shadow: 0 0 3.75rem 1.25rem rgba(0, 0, 0, 0.6); }
+  #g-read p { margin: 0 0 0.55em; } #g-read p:last-child { margin-bottom: 0; }
+  #g-read .hand { transform: rotate(-1.3deg); letter-spacing: 0.05em; font-style: italic; text-align: left; }
+  #g-read .hand p:first-child { font-style: normal; letter-spacing: 0.24em; color: var(--hi); margin-bottom: 1em; }
+  #g-read .hand p.by { text-align: right; color: var(--mid); margin-top: 1em; }
+  #g-read .print { text-transform: uppercase; letter-spacing: 0.16em; text-align: left; border-top: 3px double var(--dim); }
+  #g-read .print p:first-child { letter-spacing: 0.34em; color: var(--hi); padding-bottom: 0.8em; margin-bottom: 0.9em; border-bottom: 1px solid var(--faint); }
+  #g-read .print p.by { color: var(--dim); margin-top: 1em; }
+  #g-read[data-kind="plain"] { top: auto; bottom: 30vh; }
+  #g-read .plain { background: none; border: 0; box-shadow: none; text-align: center; letter-spacing: 0.05em; font-size: var(--say); text-shadow: 0 0 0.6rem #000; }
+  /* a chapter mark: the night turning */
+  #g-chapter { z-index: 25; left: var(--edge); top: 5vh; opacity: 0; font: var(--ui)/1.5 var(--mono); letter-spacing: 0.3em; text-transform: uppercase; color: var(--mid); }
+  #g-chapter b { font-weight: 400; color: var(--hi); margin-right: 1.4em; }
+  #g-chapter i { display: block; font-style: normal; margin-top: 0.5em; letter-spacing: 0.2em; color: var(--dim); }
+  /* the restroom: the black between the corridor and the room (the room itself is drawn: src/game/stall.js) */
+  #g-stall { z-index: 12; inset: 0; background: #000; opacity: 0; }
+
+  /* --- captions (src/game/captions.js): the sounds that tell you something, as words, and where they are.
+     Down the left, above the key legend and clear of the thought line (centre) and the phone (right). */
+  #c-caps { position: fixed; z-index: 21; left: var(--edge); bottom: calc(19vh + (var(--text) - 1) * 12vh); max-width: 32vw; display: flex; flex-direction: column-reverse; gap: 0.3em; pointer-events: none;
+    font: var(--ui)/1.5 var(--mono); letter-spacing: 0.06em; color: rgba(214, 92, 80, 0.88); text-shadow: 0 0 0.5rem #000, 0 0 0.15rem #000; }
+  #c-caps p { margin: 0; opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+  #c-caps p.on { opacity: 1; }
+  #c-caps p::before { content: "\2022"; display: inline-block; width: 1.2em; color: var(--dim); }
+  #c-caps p i { font-style: normal; margin-left: 1.1em; letter-spacing: 0.16em; text-transform: uppercase; font-size: 0.86em; color: rgba(160, 34, 28, 0.78); }
+
+  /* a paused night: its thoughts, its phone and its prompts step back while the menu is up */
+  body.paused #g-hint, body.paused #g-phone, body.paused #g-prompt, body.paused #g-dot, body.paused #g-read, body.paused #g-chapter, body.paused #g-noise, body.paused #g-ring, body.paused #hud, body.paused #c-caps { visibility: hidden; }
+
+  /* --- the front end (src/game/front.js): one column down the left, over whatever the camera holds */
+  #f-root { position: fixed; z-index: 40; inset: 0; display: flex; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.5s;
+    background: linear-gradient(90deg, rgba(0,0,0,0.93) 0, rgba(0,0,0,0.8) 28%, rgba(0,0,0,0.34) 62%, rgba(0,0,0,0.16) 100%);
+    font: var(--ui)/1.7 var(--mono); color: var(--mid); }
+  #f-root.on { opacity: 1; }
+  #f-root[data-screen="pause"], #f-root[data-screen="how"], #f-root[data-screen="options"], #f-root[data-screen="audio"], #f-root[data-screen="display"], #f-root[data-screen="controls"] { background: linear-gradient(90deg, rgba(0,0,0,0.95) 0, rgba(0,0,0,0.86) 30%, rgba(0,0,0,0.6) 100%); }
+  /* the brightness card: its marks stand on true black; the night itself is on the right, to judge by */
+  #f-root[data-screen="calibrate"] { background: linear-gradient(90deg, #000 0, #000 50%, rgba(0,0,0,0) 64%); }
+  #f-col { margin-left: 10.2rem; width: min(46em, 80vw); padding: 0.6em 0 0.6em 2.9rem; border-left: 1px solid var(--faint); }
+  #f-mark { letter-spacing: 0.42em; text-transform: uppercase; color: var(--mid); margin-bottom: 1.7em; }
+  #f-title { margin: 0; font: 400 max(20px, 2.4rem)/1.25 var(--mono); letter-spacing: 0.3em; text-transform: uppercase; color: var(--hi); }
+  #f-title.big { font-size: max(40px, 6.5rem); line-height: 1; letter-spacing: 0.34em; margin-left: -0.04em; }
+  #f-sub { margin: 1.3em 0 0; letter-spacing: 0.05em; color: rgba(214, 92, 80, 0.85); font-size: var(--say); }
+  #f-body { margin: 1.9em 0 0; letter-spacing: 0.05em; }
+  #f-body p { margin: 0 0 0.6em; max-width: 36em; }
+  #f-body p.tip { color: rgba(170, 40, 34, 0.74); } #f-body p.dim { color: var(--dim); }
+  #f-body p.gap { margin-top: 1.7em; }
+  #f-body p.row { margin-bottom: 0.4em; }
+  #f-body p.row kbd { min-width: 5.6em; text-transform: uppercase; letter-spacing: 0.2em; }
+  body[data-input="pad"] #f-body p.row kbd { min-width: 7.2em; }
+  /* loading: what is coming, and how much of it is here */
+  #f-body p.loadhead { text-transform: uppercase; letter-spacing: 0.24em; margin-bottom: 0.9em; }
+  #f-body p.load { display: flex; align-items: baseline; width: min(34em, 78vw); max-width: none; margin-bottom: 0.3em; text-transform: uppercase; letter-spacing: 0.24em; }
+  #f-body p.load span { flex: 1; }
+  #f-body p.load s { width: 4.2em; text-align: right; text-decoration: none; letter-spacing: 0.1em; color: var(--dim); }
+  #f-body p.load.wait span { color: var(--dim); } #f-body p.load.done span { color: var(--mid); } #f-body p.load.failed span, #f-body p.load.failed s { color: var(--hi); }
+  #f-body .bar i, #f-body .bar u { font-style: normal; text-decoration: none; letter-spacing: 0.05em; font-weight: 400; } #f-body .bar { font-weight: 400; }
+  #f-body .bar u { color: var(--faint); }
+  /* the two marks of the brightness card */
+  #f-body .cal { display: flex; gap: 3.2em; margin: 0.4em 0 2.2em; }
+  #f-body .cal span { display: flex; flex-direction: column; gap: 0.9em; font-size: 0.9em; letter-spacing: 0.12em; color: var(--dim); }
+  #f-body .cal i { display: block; width: 8.5rem; height: 8.5rem; outline: 1px solid rgba(150, 28, 24, 0.14); outline-offset: 0.5rem; }
+  #f-items { list-style: none; margin: 2.5em 0 0; padding: 0; }
+  #f-root.on #f-items li { pointer-events: auto; }
+  #f-items li { display: flex; justify-content: space-between; width: min(27em, 74vw); padding: 0.5em 0; cursor: pointer; text-transform: uppercase; letter-spacing: 0.32em;
+    color: rgba(164, 36, 30, 0.72); transition: color 0.12s, padding-left 0.16s; }
+  #f-items li::before { content: ""; position: absolute; margin-left: -1.5em; width: 0.8em; height: 1px; margin-top: 0.85em; background: transparent; }
+  #f-items li.sel { color: var(--hi); padding-left: 0.9em; }
+  #f-items li.sel::before { background: var(--hi); margin-left: -2.4em; }
+  #f-items li b { font-weight: 400; letter-spacing: 0.24em; white-space: nowrap; }
+  #f-items li .bar i, #f-items li .bar u, #f-items li .bar s { font-style: normal; text-decoration: none; letter-spacing: 0.05em; }
+  #f-items li .bar u { color: var(--faint); }
+  #f-items li .bar s { display: inline-block; min-width: 3.2em; text-align: right; letter-spacing: 0.1em; color: var(--dim); }
+  #f-foot { margin-top: 3em; max-width: 40em; letter-spacing: 0.24em; text-transform: uppercase; font-size: 0.9em; color: var(--dim); }
+  #f-foot .best { margin-left: 3em; color: rgba(150, 28, 24, 0.42); }
+  /* the records: wider than a menu. Two blocks of numbers, then the twelve things there are to earn, two abreast */
+  #f-root[data-screen="records"] { background: linear-gradient(90deg, rgba(0,0,0,0.95) 0, rgba(0,0,0,0.9) 55%, rgba(0,0,0,0.8) 100%); }      /* (it is read right across: the room stays well down) */
+  #f-root[data-screen="records"] #f-col { width: min(84em, 86vw); }
+  #f-root[data-screen="records"] #f-body { margin-top: 0.4em; }
+  #f-body .rec { display: flex; align-items: flex-start; gap: 5.5em; margin-bottom: 2.4em; }
+  #f-body .rec > div { width: min(21em, 36vw); }
+  #f-body .rec p { display: flex; justify-content: space-between; max-width: none; margin: 0 0 0.2em; text-transform: uppercase; letter-spacing: 0.22em; }
+  #f-body .rec p b { font-weight: 400; letter-spacing: 0.1em; color: var(--hi); }
+  #f-body .rec p.none b { color: var(--dim); }
+  #f-body p.head { max-width: none; margin-bottom: 0.9em; text-transform: uppercase; letter-spacing: 0.3em; color: var(--dim); }
+  #f-body .rec p.head { display: block; margin-bottom: 0.2em; }
+  #f-body .ach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8em 4em; }
+  #f-body .ach p { max-width: none; margin: 0; line-height: 1.5; }
+  #f-body .ach b { display: block; font-weight: 400; text-transform: uppercase; letter-spacing: 0.24em; color: var(--hi); }
+  #f-body .ach span { color: var(--mid); }
+  #f-body .ach p.not b, #f-body .ach p.not span { color: var(--dim); }
+  #f-root[data-screen="records"] #f-items { margin-top: 2em; } #f-root[data-screen="records"] #f-foot { margin-top: 1.6em; }
+  /* behind an ending: the night's number, or the time you got back, enormous and barely there */
+  #f-big { position: absolute; right: 6rem; bottom: 3vh; font: 400 32.4rem/0.9 var(--mono); letter-spacing: -0.06em; color: rgba(150, 24, 20, 0.085); pointer-events: none; }
+  #f-root[data-screen="dead"] #f-body p:first-child, #f-root[data-screen="end"] #f-body p { color: rgba(214, 92, 80, 0.85); }
+  /* one card at a time in the middle of the black, like the time you woke at: the credits, and "headphones. lights off." */
+  #f-root[data-card="1"] { background: #000; justify-content: center; transition: opacity 0.5s, background-color 0.75s; }
+  /* "the place is real": the black opens on the capture with its lights on, and the words go pale to be read against it */
+  #f-root[data-card="1"][data-place="1"] { background: rgba(0, 0, 0, 0.3); }
+  #f-root[data-card="1"] #f-mark, #f-root[data-card="1"] #f-title, #f-root[data-card="1"] #f-sub { transition: color 0.75s, text-shadow 0.75s; }
+  #f-root[data-card="1"][data-place="1"] #f-mark, #f-root[data-card="1"][data-place="1"] #f-title, #f-root[data-card="1"][data-place="1"] #f-sub {
+    color: rgba(255, 246, 238, 0.97); text-shadow: 0 0 1.2rem rgba(0, 0, 0, 0.95), 0 0 0.3rem rgba(0, 0, 0, 0.9); }
+  #f-root[data-card="1"] #f-col { margin: 0; padding: 0; border: 0; width: min(46em, 86vw); text-align: center; }
+  #f-root[data-card="1"] #f-title { letter-spacing: 0.34em; text-indent: 0.34em; }
+  #f-root[data-card="1"] #f-title.big { text-indent: 0; }      /* (the name centres itself) */
+  #f-root[data-card="1"] #f-sub { color: var(--mid); line-height: 1.9; }
+  #f-root[data-card="1"] #f-big { display: none; }
+  #f-root[data-screen="ready"] #f-title { font-size: max(15px, 1.6rem); white-space: nowrap; }      /* one quiet line, on one line */
+  /* --- readable text (options / display). Everything the game writes is a dim red on black: that is the night's own
+     colour, and for eyes that do not see red well it is nearly not there. This is the same words in a pale ink. Only
+     the writing changes: the picture is untouched, and so is the red of the picture's own marks (the noise line, the ring). */
+  body.clear { --hi: rgba(252, 236, 226, 0.97); --mid: rgba(236, 212, 202, 0.92); --dim: rgba(214, 190, 182, 0.84); --faint: rgba(214, 190, 182, 0.4); }
+  body.clear #g-hint, body.clear #g-read, body.clear #c-caps, body.clear #f-sub,
+  body.clear #f-root[data-screen="dead"] #f-body p:first-child, body.clear #f-root[data-screen="end"] #f-body p { color: var(--hi); }
+  body.clear #hud b, body.clear #f-items li, body.clear #f-body p.tip, body.clear #g-phone .bar, body.clear #c-caps p i { color: var(--mid); }
+  body.clear #f-items li.sel { color: var(--hi); }
+  body.clear #g-phone p.done { color: var(--dim); text-decoration-color: var(--dim); }
+  body.clear #f-foot .best { color: var(--dim); }
+</style>
+</head>
+<body>
+<div id="boot"><div><h1><span class="g2p"><span>GOT</span> <span class="two">2</span> <span>PEE</span></span></h1><p class="dim">loading</p></div></div>
+<script type="module" src="/src/boot.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "dorm-night",
+  "version": "1.0.0",
+  "description": "GOT 2 PEE: it is 4:07 am and the restroom is at the end of the hall. A first-person horror game on gaussian-splat captures.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "ship": "vite build --config vite.ship.config.js",
+    "ship:preview": "vite preview --config vite.ship.config.js",
+    "survey": "python -I tools/survey.py public/hall.spz debug/survey",
+    "align": "python -I tools/align.py scenes/floor.json hall",
+    "bake": "python -I tools/relight.py scenes/floor.json",
+    "bake:preview": "python -I tools/relight.py scenes/floor.json --preview",
+    "slice": "python -I tools/slice.py",
+    "creature:extract": "python -I tools/creature_extract.py captures/bill_capture.spz debug/bill/canon.npz --angle 11.25 --box -1.5 0.25 37.88 39.2 --height 1.85",
+    "creature:rig": "python -I tools/creature_rig.py scenes/creatures/bill.json",
+    "creature:sword": "python -I tools/sword_splat.py",
+    "creature:frames": "node tools/pose_dump.mjs bill",
+    "creature:clean": "python -I tools/creature_clean.py public/creatures/bill --skinband 0.55,1.33 --heal 0.98,1.36 --healcrotch 0.5,0.99",
+    "mocap": "node tools/mocap_bake.mjs captures/mocap/walk-large.glb debug/mocap/walk.json 48 && node tools/mocap_bake.mjs captures/mocap/idle-sword.glb debug/mocap/idle.json 48 && node tools/mocap_retarget.mjs bill walk=debug/mocap/walk.json ready=debug/mocap/idle.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@sparkjsdev/spark": "^2.4.0",
+    "three": "^0.187.0",
+    "vite": "^8.3.8"
+  },
+  "private": true
+}

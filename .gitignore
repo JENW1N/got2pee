@@ -1,0 +1,22 @@
+# dependencies (reinstall with: npm install)
+node_modules/
+
+# work files too large for GitHub (kept locally only)
+debug/
+captures/
+
+# trailer: keep only the final videos
+trailer/*
+!trailer/GOT2PEE_showreel.mp4
+!trailer/out/
+trailer/out/*
+!trailer/out/v1/
+trailer/out/v1/*
+!trailer/out/v1/*.mp4
+
+# misc
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

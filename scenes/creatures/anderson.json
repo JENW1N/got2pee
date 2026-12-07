@@ -1,0 +1,331 @@
+{
+ "_about": "Rig description for Anderson. Creature space: metres, y up, origin on the floor between the ankles, facing +z, his left is +x. Captured standing with his hands in his trouser pockets under a long flannel shirt: the sleeves never leave the body, so the arms are fused into the torso column (arms: fused) and the arm bones carry no splats. The capture is at world scale (the lift lobby's opening measures 3.42 against 3.4 in the hall frame), so his height is measured, not assumed: 1.71 m.",
+ "name": "anderson",
+ "canon": "debug/anderson/canon.npz",
+ "capture": "captures/anderson_capture.spz",
+ "out": "public/creatures/anderson",
+ "center_x": -0.012,
+ "arms": "fused",
+ "seam_drop": false,
+ "shirt": null,
+ "toe_axis": "bone",
+ "head_free_y": 1.47,
+ "joints": {
+  "hips": [
+   -0.012,
+   0.9,
+   0.04
+  ],
+  "spine": [
+   -0.014,
+   1.0,
+   0.04
+  ],
+  "chest": [
+   -0.016,
+   1.11,
+   0.04
+  ],
+  "upperChest": [
+   -0.016,
+   1.22,
+   0.035
+  ],
+  "neck": [
+   -0.014,
+   1.385,
+   0.025
+  ],
+  "head": [
+   -0.012,
+   1.48,
+   0.035
+  ],
+  "headTop": [
+   -0.012,
+   1.7,
+   0.04
+  ],
+  "clavicleL": [
+   0.02,
+   1.36,
+   0.03
+  ],
+  "shoulderL": [
+   0.135,
+   1.34,
+   0.03
+  ],
+  "elbowL": [
+   0.185,
+   1.05,
+   0.02
+  ],
+  "wristL": [
+   0.15,
+   0.79,
+   0.09
+  ],
+  "handEndL": [
+   0.12,
+   0.7,
+   0.11
+  ],
+  "clavicleR": [
+   -0.045,
+   1.36,
+   0.03
+  ],
+  "shoulderR": [
+   -0.16,
+   1.34,
+   0.03
+  ],
+  "elbowR": [
+   -0.225,
+   1.05,
+   0.02
+  ],
+  "wristR": [
+   -0.185,
+   0.79,
+   0.09
+  ],
+  "handEndR": [
+   -0.15,
+   0.7,
+   0.11
+  ],
+  "hipL": [
+   0.075,
+   0.87,
+   0.04
+  ],
+  "kneeL": [
+   0.095,
+   0.48,
+   0.045
+  ],
+  "ankleL": [
+   0.085,
+   0.09,
+   -0.01
+  ],
+  "ballL": [
+   0.128,
+   0.02,
+   0.042
+  ],
+  "toeEndL": [
+   0.18,
+   0.02,
+   0.085
+  ],
+  "hipR": [
+   -0.095,
+   0.87,
+   0.04
+  ],
+  "kneeR": [
+   -0.115,
+   0.48,
+   0.04
+  ],
+  "ankleR": [
+   -0.118,
+   0.09,
+   -0.01
+  ],
+  "ballR": [
+   -0.143,
+   0.02,
+   0.079
+  ],
+  "toeEndR": [
+   -0.17,
+   0.02,
+   0.147
+  ]
+ },
+ "leg_split_x": [
+  [
+   0.0,
+   0.0
+  ],
+  [
+   0.1,
+   0.0
+  ],
+  [
+   0.2,
+   0.012
+  ],
+  [
+   0.4,
+   0.015
+  ],
+  [
+   0.5,
+   0.01
+  ],
+  [
+   0.9,
+   -0.012
+  ]
+ ],
+ "leg_split_band": [
+  [
+   0.0,
+   0.006
+  ],
+  [
+   0.46,
+   0.006
+  ],
+  [
+   0.54,
+   0.06
+  ],
+  [
+   0.9,
+   0.09
+  ]
+ ],
+ "_leg_split_band": "half-width of the left/right blend by height: sweatpants are one tube from the knee up, so the halves blend into each other there instead of tearing down the middle",
+ "crease": {
+  "_about": "horizontal: the shirt hem. Above it everything is torso (the thighs move unseen under the shirt), below it trousers follow the thighs.",
+  "crotch": [
+   -0.012,
+   0.68
+  ],
+  "hip_out": 0.3,
+  "hip_y": 0.68,
+  "blend": 0.04
+ },
+ "bands": {
+  "spine": 0.07,
+  "neck": 0.03,
+  "elbow": 0.045,
+  "wrist": 0.03,
+  "knee": 0.07,
+  "ankle": 0.03,
+  "ball": 0.025,
+  "leg_split": 0.006,
+  "arm_wall": 0.006
+ },
+ "torso_axis_z": [
+  [
+   0.72,
+   0.04
+  ],
+  [
+   1.0,
+   0.04
+  ],
+  [
+   1.2,
+   0.04
+  ],
+  [
+   1.38,
+   0.03
+  ]
+ ],
+ "drop": [
+  {
+   "_about": "pale floor haze hanging between the legs",
+   "box": [
+    -0.055,
+    0.065,
+    0.075,
+    0.47,
+    -0.2,
+    0.3
+   ],
+   "lum": [
+    0.4,
+    9
+   ]
+  },
+  {
+   "_about": "everything in the slot between the shins: haze and the shadow it cast; the shins' inner sides are rebuilt by close_limbs",
+   "box": [
+    -0.008,
+    0.03,
+    0.08,
+    0.45,
+    -0.2,
+    0.3
+   ]
+  },
+  {
+   "_about": "red sparks between the shins",
+   "box": [
+    -0.08,
+    0.08,
+    0.04,
+    0.5,
+    -0.2,
+    0.3
+   ],
+   "red_min": 0.22
+  }
+ ],
+ "soft": {
+  "breath": {
+   "center": [
+    -0.014,
+    1.2,
+    0.12
+   ],
+   "sigma": 0.09,
+   "peak": 0.5,
+   "parent": "upperChest"
+  },
+  "elbowL": {
+   "center": [
+    0.195,
+    1.05,
+    0.02
+   ],
+   "sigma": 0.075,
+   "peak": 0.6,
+   "parent": "chest",
+   "all_round": true
+  },
+  "elbowR": {
+   "center": [
+    -0.235,
+    1.05,
+    0.02
+   ],
+   "sigma": 0.075,
+   "peak": 0.6,
+   "parent": "chest",
+   "all_round": true
+  }
+ },
+ "_soft": "elbowL/R: the tucked elbows, the only part of the arms that can move while the hands are pocketed (a few cm, for the scurry)",
+ "eyes": [
+  -0.01,
+  1.566,
+  0.116
+ ],
+ "close_limbs": [
+  "shinL",
+  "shinR"
+ ],
+ "eye_pair": [
+  [
+   0.021,
+   1.566,
+   0.116
+  ],
+  [
+   -0.041,
+   1.566,
+   0.116
+  ]
+ ],
+ "_eye_pair": "left and right eye, centre of each eye opening on the surface of the face, measured against the capture in the stage (the white eyes sit here)"
+}

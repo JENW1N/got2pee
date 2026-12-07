@@ -1,0 +1,288 @@
+{
+ "_about": "Rig description for Bill. Creature space: metres, y up, origin on the floor between the ankles, facing +z, his left is +x. Joint positions were measured off the capture (tools/creature_extract.py output, per-height centroids of arms, legs and torso); tools/creature_rig.py turns this into skin weights and the runtime files.",
+ "name": "bill",
+ "canon": "debug/bill/canon.npz",
+ "capture": "captures/bill_capture.spz",
+ "out": "public/creatures/bill",
+ "center_x": 0.005,
+ "joints": {
+  "hips": [
+   0.005,
+   0.96,
+   0.005
+  ],
+  "spine": [
+   0.005,
+   1.08,
+   0.008
+  ],
+  "chest": [
+   0.005,
+   1.21,
+   0.0
+  ],
+  "upperChest": [
+   0.005,
+   1.34,
+   -0.012
+  ],
+  "neck": [
+   0.005,
+   1.5,
+   -0.025
+  ],
+  "head": [
+   0.005,
+   1.6,
+   0.0
+  ],
+  "headTop": [
+   0.005,
+   1.84,
+   0.01
+  ],
+  "clavicleL": [
+   0.04,
+   1.465,
+   -0.02
+  ],
+  "shoulderL": [
+   0.185,
+   1.445,
+   -0.022
+  ],
+  "elbowL": [
+   0.232,
+   1.13,
+   -0.008
+  ],
+  "wristL": [
+   0.232,
+   0.865,
+   0.082
+  ],
+  "handEndL": [
+   0.215,
+   0.74,
+   0.092
+  ],
+  "clavicleR": [
+   -0.03,
+   1.465,
+   -0.02
+  ],
+  "shoulderR": [
+   -0.175,
+   1.445,
+   -0.018
+  ],
+  "elbowR": [
+   -0.225,
+   1.13,
+   -0.022
+  ],
+  "wristR": [
+   -0.212,
+   0.865,
+   0.06
+  ],
+  "handEndR": [
+   -0.2,
+   0.74,
+   0.066
+  ],
+  "hipL": [
+   0.1,
+   0.93,
+   0.01
+  ],
+  "kneeL": [
+   0.115,
+   0.51,
+   0.012
+  ],
+  "ankleL": [
+   0.108,
+   0.085,
+   -0.03
+  ],
+  "ballL": [
+   0.115,
+   0.02,
+   0.1
+  ],
+  "toeEndL": [
+   0.12,
+   0.02,
+   0.19
+  ],
+  "hipR": [
+   -0.09,
+   0.93,
+   0.01
+  ],
+  "kneeR": [
+   -0.105,
+   0.51,
+   0.02
+  ],
+  "ankleR": [
+   -0.105,
+   0.085,
+   -0.025
+  ],
+  "ballR": [
+   -0.125,
+   0.02,
+   0.1
+  ],
+  "toeEndR": [
+   -0.135,
+   0.02,
+   0.185
+  ]
+ },
+ "arm_wall": {
+  "_about": "x of the gap between each hanging arm and the flank, by height [y, x]; splats beyond it belong to the arm. Read off the density minimum between flank and arm.",
+  "L": [
+   [
+    0.7,
+    0.185
+   ],
+   [
+    0.92,
+    0.2
+   ],
+   [
+    1.1,
+    0.195
+   ],
+   [
+    1.3,
+    0.2
+   ]
+  ],
+  "R": [
+   [
+    0.7,
+    -0.18
+   ],
+   [
+    0.92,
+    -0.18
+   ],
+   [
+    1.04,
+    -0.172
+   ],
+   [
+    1.16,
+    -0.165
+   ],
+   [
+    1.3,
+    -0.17
+   ]
+  ],
+  "armpit_y": 1.32,
+  "acromion": {
+   "L": [
+    0.165,
+    1.52
+   ],
+   "R": [
+    -0.155,
+    1.52
+   ]
+  },
+  "sleeve_y": 1.2,
+  "_sleeve": "below sleeve_y only bare skin can belong to the arm",
+  "reach": 0.08
+ },
+ "leg_split_x": [
+  [
+   0.0,
+   -0.012
+  ],
+  [
+   0.45,
+   -0.008
+  ],
+  [
+   0.6,
+   0.004
+  ],
+  [
+   1.0,
+   0.006
+  ]
+ ],
+ "crease": {
+  "_about": "pelvis/thigh boundary in the frontal plane: from the crotch up and out to the hip",
+  "crotch": [
+   0.005,
+   0.8
+  ],
+  "hip_out": 0.2,
+  "hip_y": 0.99,
+  "blend": 0.05
+ },
+ "bands": {
+  "spine": 0.05,
+  "neck": 0.03,
+  "elbow": 0.045,
+  "wrist": 0.03,
+  "knee": 0.06,
+  "ankle": 0.03,
+  "ball": 0.025,
+  "leg_split": 0.006,
+  "arm_wall": 0.006
+ },
+ "soft": {
+  "belly": {
+   "center": [
+    0.005,
+    1.0,
+    0.15
+   ],
+   "sigma": 0.115,
+   "peak": 0.75,
+   "parent": "spine"
+  },
+  "breath": {
+   "center": [
+    0.005,
+    1.33,
+    0.095
+   ],
+   "sigma": 0.105,
+   "peak": 0.6,
+   "parent": "upperChest"
+  }
+ },
+ "grip": {
+  "_about": "where a held prop sits, in the right hand's space (offset from the wrist joint)",
+  "hand": "handR",
+  "offset": [
+   0.006,
+   -0.085,
+   0.012
+  ]
+ },
+ "eyes": [
+  0.005,
+  1.715,
+  0.085
+ ],
+ "close_limbs": [
+  "thighL",
+  "thighR",
+  "shinL",
+  "shinR",
+  "upperArmL",
+  "upperArmR",
+  "foreArmL",
+  "foreArmR"
+ ],
+ "_close_limbs": "limbs whose unseen inner side is filled from their own outer side (half turn about the bone)"
+}

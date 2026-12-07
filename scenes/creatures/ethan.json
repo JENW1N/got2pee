@@ -1,0 +1,396 @@
+{
+ "_about": "Rig description for Ethan (tools/creature_rig_ethan.py). Creature space: metres, y up, origin on the floor between the ankles, facing +z, his left is +x. Captured standing in the lift lobby, hands in his trouser pockets, black hooded jacket open over a grey shirt, olive cargo trousers, a backpack. His body stands about 3 cm to his right of the ankle line and leans forward of it. In the game he is prone with eight limbs: the second arms and legs are copies of his own (see 'second').",
+ "name": "ethan",
+ "canon": "debug/ethan/canon.npz",
+ "capture": "captures/ethan_capture.spz",
+ "out": "public/creatures/ethan",
+ "extract": {
+  "_about": "tools/creature_extract.py --angle 71.5 --box -41.6 -40.4 19.3 20.5 --height 1.76, then debug/ethan/turn.py (the extractor's facing was thrown by the backpack; turned by his shoes)"
+ },
+ "center_x": -0.03,
+ "joints": {
+  "hips": [
+   -0.015,
+   0.9,
+   0.06
+  ],
+  "spine": [
+   -0.02,
+   1.0,
+   0.07
+  ],
+  "chest": [
+   -0.025,
+   1.12,
+   0.08
+  ],
+  "upperChest": [
+   -0.03,
+   1.25,
+   0.085
+  ],
+  "neck": [
+   -0.035,
+   1.435,
+   0.09
+  ],
+  "head": [
+   -0.04,
+   1.5,
+   0.12
+  ],
+  "headTop": [
+   -0.04,
+   1.75,
+   0.15
+  ],
+  "clavicleL": [
+   0.0,
+   1.4,
+   0.08
+  ],
+  "shoulderL": [
+   0.135,
+   1.385,
+   0.08
+  ],
+  "elbowL": [
+   0.215,
+   1.1,
+   0.06
+  ],
+  "wristL": [
+   0.215,
+   0.85,
+   0.12
+  ],
+  "handEndL": [
+   0.19,
+   0.76,
+   0.14
+  ],
+  "clavicleR": [
+   -0.06,
+   1.4,
+   0.08
+  ],
+  "shoulderR": [
+   -0.2,
+   1.385,
+   0.08
+  ],
+  "elbowR": [
+   -0.25,
+   1.1,
+   0.06
+  ],
+  "wristR": [
+   -0.25,
+   0.85,
+   0.12
+  ],
+  "handEndR": [
+   -0.225,
+   0.76,
+   0.14
+  ],
+  "hipL": [
+   0.075,
+   0.87,
+   0.06
+  ],
+  "kneeL": [
+   0.11,
+   0.49,
+   0.07
+  ],
+  "ankleL": [
+   0.115,
+   0.09,
+   0.0
+  ],
+  "ballL": [
+   0.125,
+   0.02,
+   0.09
+  ],
+  "toeEndL": [
+   0.135,
+   0.02,
+   0.17
+  ],
+  "hipR": [
+   -0.105,
+   0.87,
+   0.06
+  ],
+  "kneeR": [
+   -0.13,
+   0.49,
+   0.07
+  ],
+  "ankleR": [
+   -0.125,
+   0.09,
+   0.0
+  ],
+  "ballR": [
+   -0.14,
+   0.02,
+   0.09
+  ],
+  "toeEndR": [
+   -0.15,
+   0.02,
+   0.17
+  ],
+  "pack": [
+   -0.03,
+   1.32,
+   -0.1
+  ],
+  "packEnd": [
+   -0.03,
+   0.88,
+   -0.17
+  ]
+ },
+ "second": {
+  "_about": "where the copied limbs hang, as offsets from the real shoulder and hip (x is mirrored for his right): the second arms on the lower ribs, the second legs at the waist",
+  "arm": [
+   -0.02,
+   -0.24,
+   -0.03
+  ],
+  "leg": [
+   0.04,
+   0.13,
+   -0.02
+  ]
+ },
+ "bands": {
+  "spine": 0.05,
+  "neck": 0.03,
+  "elbow": 0.04,
+  "wrist": 0.03,
+  "knee": 0.05,
+  "ankle": 0.03,
+  "ball": 0.025,
+  "leg_split": 0.006
+ },
+ "pack": {
+  "_about": "the backpack is everything behind the jacket's back (z below back_z, by height [y, z]) between these heights and within this half width of his middle",
+  "back_z": [
+   [
+    0.8,
+    -0.06
+   ],
+   [
+    1.0,
+    -0.06
+   ],
+   [
+    1.2,
+    -0.06
+   ],
+   [
+    1.35,
+    -0.055
+   ],
+   [
+    1.44,
+    -0.04
+   ]
+  ],
+  "blend": 0.012,
+  "y": [
+   0.8,
+   1.44
+  ],
+  "half_width": 0.21
+ },
+ "arm_wall": {
+  "_about": "x of the gap between each sleeve and the jacket's flank, by height [y, x]; beyond it is sleeve. Above armpit_y the shoulder is cut by the line from the armpit to the acromion. The sleeve ends at cuff_y (his hands are in his pockets: there are no hands).",
+  "L": [
+   [
+    0.78,
+    0.165
+   ],
+   [
+    1.0,
+    0.17
+   ],
+   [
+    1.2,
+    0.165
+   ],
+   [
+    1.3,
+    0.15
+   ]
+  ],
+  "R": [
+   [
+    0.78,
+    -0.195
+   ],
+   [
+    1.0,
+    -0.2
+   ],
+   [
+    1.2,
+    -0.195
+   ],
+   [
+    1.3,
+    -0.185
+   ]
+  ],
+  "armpit_y": 1.27,
+  "acromion": {
+   "L": [
+    0.12,
+    1.43
+   ],
+   "R": [
+    -0.185,
+    1.43
+   ]
+  },
+  "cuff_y": 0.8
+ },
+ "hem": {
+  "_about": "below y_low there is only trouser; between y_low and y_high the jacket's hem hangs over the trousers and colour decides (olive is trouser, black is jacket)",
+  "y_low": 0.76,
+  "y_high": 0.88,
+  "lum_min": 0.14
+ },
+ "leg_split_x": [
+  [
+   0.0,
+   -0.02
+  ],
+  [
+   0.9,
+   -0.02
+  ]
+ ],
+ "head": {
+  "neck_half_width": [
+   0.08,
+   0.12
+  ],
+  "free_y": 1.5,
+  "hood_z": [
+   [
+    1.3,
+    -0.2
+   ],
+   [
+    1.38,
+    0.0
+   ],
+   [
+    1.5,
+    0.03
+   ]
+  ]
+ },
+ "torso_axis_z": [
+  [
+   0.8,
+   0.07
+  ],
+  [
+   1.0,
+   0.08
+  ],
+  [
+   1.2,
+   0.085
+  ],
+  [
+   1.4,
+   0.09
+  ]
+ ],
+ "eyes": [
+  -0.035,
+  1.615,
+  0.235
+ ],
+ "close_limbs": [
+  "upperArmL",
+  "upperArmR",
+  "foreArmL",
+  "foreArmR",
+  "thighL",
+  "thighR",
+  "shinL",
+  "shinR"
+ ],
+ "drop": [],
+ "clean": {
+  "radius": 0.025,
+  "min": 24,
+  "passes": 2,
+  "floor_y": 0.03,
+  "floor_lum": 0.3
+ },
+ "slim": {
+  "arm": {
+   "fade": [
+    0.03,
+    0.15
+   ],
+   "from": 0.55,
+   "to": 0.3
+  },
+  "arm2": {
+   "fade": [
+    0.0,
+    0.08
+   ],
+   "from": 0.55,
+   "to": 0.3
+  },
+  "leg": {
+   "fade": [
+    0.05,
+    0.13
+   ],
+   "from": 0.48,
+   "to": 0.34
+  },
+  "leg2": {
+   "fade": [
+    0.0,
+    0.1
+   ],
+   "from": 0.48,
+   "to": 0.34
+  },
+  "foot": 0.62,
+  "tail": {
+   "y": [
+    0.7,
+    0.78,
+    0.88,
+    1.04
+   ],
+   "k": [
+    0.22,
+    0.42,
+    0.72,
+    1.0
+   ]
+  },
+  "spike": 0.006
+ },
+ "pelvis": {
+  "_about": "above crotch_y the trousers are his pelvis and go with the hips; the legs begin below it",
+  "crotch_y": 0.73,
+  "band": 0.002
+ }
+}
